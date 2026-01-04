@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Website — VS Copilot</title>
+  <link rel="stylesheet" href="styles.css">
+  <!--
+    Simple static HTML page.
+    - Open this file in a browser to preview.
+    - Or serve via `python -m http.server` from this folder for a local server.
+  -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">VS Copilot Site</h1>
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h2>Welcome to a clean, simple demo site</h2>
+          <p>This small site demonstrates a basic responsive layout using HTML and CSS. Use it as a starter for small projects or teaching examples.</p>
+          <p><a class="btn" href="#features">See features</a></p>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <!-- Decorative box -->
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="container features">
+      <h3>Features</h3>
+      <div class="grid">
+        <article class="card">
+          <h4>Responsive</h4>
+          <p>Uses a single CSS file with fluid layout and a mobile-first approach.</p>
+        </article>
+        <article class="card">
+          <h4>Accessible</h4>
+          <p>Simple semantic markup and clear contrast to help accessibility.</p>
+        </article>
+        <article class="card">
+          <h4>Easy to extend</h4>
+          <p>Copy this folder and edit the files to customize for your project.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="container about">
+      <h3>About this starter</h3>
+      <p>This skeleton site is intended to be minimal and clear. It includes a header/nav, a hero area, a features grid, and a footer with a sample contact area.</p>
+    </section>
+
+    <section id="contact" class="container contact">
+      <h3>Contact</h3>
+      <p>If this were a full site you'd wire up a form backend. For now, this shows a simple (non-functional) contact layout:</p>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Form submission is disabled in this demo.');">
+        <label>Full name
+          <input type="text" name="name" placeholder="Your name">
+        </label>
+        <label>Email
+          <input type="email" name="email" placeholder="you@example.com">
+        </label>
+        <label>Message
+          <textarea name="message" rows="4" placeholder="Write a short message"></textarea>
+        </label>
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> VS Copilot — Simple HTML/CSS Starter</p>
+    </div>
+  </footer>
+
+  <script>
+    // Small script to update the year and enable smooth nav behavior
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Smooth scroll for in-page links (modern browsers)
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
